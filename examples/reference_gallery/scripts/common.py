@@ -10,7 +10,6 @@ from pathlib import Path
 import json
 import os
 import tempfile
-import warnings
 
 os.environ.setdefault('MPLCONFIGDIR', str(Path(tempfile.gettempdir()) / 'plotting-resources-mpl'))
 import matplotlib
@@ -21,7 +20,6 @@ from matplotlib.colors import to_hex, to_rgba
 from matplotlib.text import Text
 import pymupdf as fitz
 
-warnings.filterwarnings('ignore', message='Arial is not installed')
 import plotting_resources as plots
 
 ROOT = Path(__file__).resolve().parent
