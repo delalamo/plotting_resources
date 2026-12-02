@@ -108,6 +108,8 @@ In one paragraph: data sit on a **white plot area**, and the pale-blue identity 
 
 `finish()` measures every text element. It widens label margins without shrinking text or axes heights, and trims the canvas to equal top and bottom padding.
 
+**Why 6.75 in.** It is the full text width of two-column ML templates such as ICML (6.75 in, two 3.25 in columns with a 0.25 in gap), so a full-width figure is placed at 100% and its type sizes hold. Single-column templates are narrower: NeurIPS, ICLR and COLM use 5.5 in, where a 6.75 in figure would be scaled to about 81% (8.5 pt ticks become about 6.9 pt). For those venues, or a single two-column column, pass a smaller `width` to `figure()` rather than scaling the export. When content does not fit, rearrange panels (as the reference gallery does for M2 and M3) instead of widening.
+
 ## 7. Multi-panel figures
 
 - Order panels left to right, then top to bottom, with **bold lowercase panel letters**.
