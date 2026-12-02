@@ -86,6 +86,7 @@
   "layout": {
     "default_native_chart_width_in": 6.25,
     "default_figure_block_width_in": 6.75,
+    "max_figure_width_in": 6.75,
     "single_panel_height_in": 2.2,
     "multi_panel_height_in": 1.65,
     "margins_in": {"left": 0.45, "right": 0.18, "bottom": 0.45, "top": 0.35},
@@ -106,7 +107,7 @@
     "panel_title_pad_pt": 6,
     "end_label_offset_pt": 6,
     "end_label_min_gap_pt": 11.5,
-    "width_policy": "Use article text width by default. Wider figures require a documented readability need; do not scale down text."
+    "width_policy": "Hard limit: no complete figure is wider than max_figure_width_in (6.75 in, the ICML/CVPR two-column text width), so figures are never scaled down when placed. Redesign the layout instead of widening it."
   },
   "rendering": {
     "minimal": false,

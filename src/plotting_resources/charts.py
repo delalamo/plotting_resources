@@ -43,6 +43,10 @@ def figure(rows=1, cols=1, *, width=None, panel_height=None, sharex=False, share
     apply_theme()
     single = rows * cols == 1
     width = LAYOUT['default_native_chart_width_in'] if width is None else width
+    widest = max_chart_width()
+    if width > widest + 1e-9:
+        raise ValueError(f'width={width:g} in exceeds the {widest:g} in chart limit: complete figures may be at most '
+                         f"{LAYOUT['max_figure_width_in']:g} in wide. Rearrange panels instead of widening.")
     panel_height = panel_height or LAYOUT['single_panel_height_in' if single else 'multi_panel_height_in']
     m, gaps = LAYOUT['margins_in'], LAYOUT['panel_gap_in']
     xgap = gaps['shared_y'] if sharey else gaps['independent']
@@ -59,6 +63,11 @@ def figure(rows=1, cols=1, *, width=None, panel_height=None, sharex=False, share
         for ax in axes.flat:
             style_axes(ax, grid, baseline)
     return f, axes
+
+
+def max_chart_width():
+    """Widest native chart (inches) whose complete figure stays within max_figure_width_in."""
+    return LAYOUT['max_figure_width_in'] - 2 * LAYOUT['outer_padding_pt']['horizontal'] / 72
 
 
 def panel_title(ax, title, letter=None, letter_gap_pt=15):

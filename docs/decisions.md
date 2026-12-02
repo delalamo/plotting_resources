@@ -15,11 +15,11 @@ The complete specification is in [style-guide.md](style-guide.md); executable se
 | Emphasis | 2.4 pt cobalt focus with markers; solid 1.1 pt gray references, all labelled |
 | Bars | No outlines; white gaps between grouped bars and stacked segments |
 | Panel letters | 11 pt bold, lowercase |
-| Width | 6.25 in native chart; 6.75 in complete figure, equal to the article text width |
+| Width | 6.25 in native chart; 6.75 in complete figure, equal to the article text width. **Hard limit**: no figure may be wider (`max_figure_width_in`) |
 | Outer padding | 18 pt left and right; 13.5 pt top and bottom |
 | Minimal mode | White surfaces; no figure title, subtitle, source or notes |
 | Math | Arial letters; STIX only for missing symbols |
-| Reference gallery | Re-rendered in R2 with the library helpers and live settings; M1 as lollipop small multiples; P1 keeps its original per-benchmark radial scales; M2 and M3 are 10-inch exceptions |
+| Reference gallery | Re-rendered in R2 with the library helpers and live settings; M1 as lollipop small multiples; P1 keeps its original per-benchmark radial scales; M2 (4 × 2) and M3 (2 × 1) rearranged to fit 6.75 in |
 
 ## Superseded
 

@@ -96,7 +96,7 @@ In one paragraph: data sit on a **white plot area**, and the pale-blue identity 
 
 | Relationship | Setting |
 |---|---|
-| Native chart width | 6.25 in; complete figure 6.75 in (486 pt), matching the text column |
+| Native chart width | 6.25 in; complete figure 6.75 in (486 pt), matching the text column. **6.75 in is a hard maximum**: `figure()` and `finish()` raise an error for anything wider. Rearrange panels rather than widen |
 | Default axes height | 2.2 in single panel; 1.65 in per panel in grids |
 | Outer padding | 18 pt left and right; 13.5 pt top and bottom |
 | Title to subtitle | 2 pt |

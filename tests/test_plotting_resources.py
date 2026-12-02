@@ -159,6 +159,15 @@ class PlottingResourcesTests(unittest.TestCase):
             self.assertEqual(mpl.rcParams['figure.facecolor'], plots.STYLE['canvas'])
         self.assertEqual(mpl.rcParams['axes.facecolor'], before)
 
+    def test_figures_never_exceed_the_text_width(self):
+        self.assertAlmostEqual(plots.max_chart_width(), 6.25)
+        with self.assertRaises(ValueError):
+            plots.figure(width=6.5)
+        f, axes = plots.figure(1, 2)
+        f.set_size_inches(9, f.get_figheight())  # widened behind the library's back
+        with self.assertRaises(ValueError):
+            plots.finish(f)
+
     def test_lollipop_small_multiples_share_method_labels(self):
         f, axes = plots.figure(1, 3, sharey=True)
         names = ['Baseline', 'Other', 'Ours']

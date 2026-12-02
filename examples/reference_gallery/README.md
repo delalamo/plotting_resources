@@ -22,9 +22,10 @@ Inside either root:
 - Direct end labels where they fit (U3, T1, T3, H1–H4, M4 end values); legends above the chart otherwise (U2, P1, P2, M2, M3).
 - Emphasis references (H1–H4, T3) are solid labelled gray lines instead of dashed ones.
 - **M1** is now lollipop small multiples: ImmunoStruct in cobalt, the other eight methods in gray, method names shared on the left, supplied standard deviations drawn as lines.
-- **M2** uses four colours for the brute-force categories (gray for "neither"), and numbers the seven models with a key, instead of seven model colours plus hatching.
+- **M2** is 4 prompts × 2 tasks (still eight panels) with horizontal stacks, so full model names label the bars. Four colours encode the brute-force categories (gray for "neither"), instead of seven model colours plus hatching.
+- **M3** stacks its two panels (2 × 1) so both use the full text width.
 - **P1** keeps the original benchmark-specific radial scales (POPE 75–91, MathVista 30–61, MMBench 40–85), which the notes state. This is a deliberate exception to R2's common-scale radar rule, made to preserve the original axis scales.
-- Width: every figure uses the 6.75-inch text width except M2 (eight panels of seven labelled bars) and M3 (an annotated schematic), which are 10 inches wide.
+- Width: every figure is 6.75 inches wide, the library's hard limit.
 
 ## Checks
 

@@ -9,7 +9,7 @@ The selected style is **R2** (adopted 2 December 2026):
 - The **R2 cobalt/brick/saffron palette**, chosen so the colours stay distinguishable for colour-blind readers.
 - Series are **labelled directly**; where a legend is needed, it sits above the chart.
 
-Complete figures default to **6.75 inches**, matching the article text column. The [December 2026 style review](studies/style-review-2026-12/README.md) explains each change with side-by-side comparisons.
+Complete figures are **at most 6.75 inches** wide (a hard limit: the ICML/CVPR two-column text width), so they are never scaled down when placed. The [December 2026 style review](studies/style-review-2026-12/README.md) explains each change with side-by-side comparisons.
 
 - [Style guide](docs/style-guide.md): exact colors, typography, marks, dimensions and spacing.
 - [Editable starters](templates/README.md): thirteen scripts for common plot types; replace data and captions.
@@ -46,7 +46,7 @@ These 16 figures were first reviewed in the R1 style and were re-rendered in R2 
 | 15 / M3 | Conditional Distributions and Representation Space | [Styled](docs/assets/examples/references/styled/concept-two-panels.png) · [Minimal](docs/assets/examples/references/minimal/concept-two-panels.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 | 16 / M4 | Publication Trends in Text-Only and Multimodal Work | [Styled](docs/assets/examples/references/styled/publication-trends-two-panels.png) · [Minimal](docs/assets/examples/references/minimal/publication-trends-two-panels.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 
-Regenerate the references with `python examples/reference_gallery/render.py`, or add `--minimal`; add `--update-previews` to refresh these README images. The [reference-gallery instructions](examples/reference_gallery/README.md) explain where to find the combined PDF, individual exports and lorem ipsum article proofs. All figures use the 6.75-inch text width except M2 and M3, which are documented 10-inch exceptions (9.5-inch charts).
+Regenerate the references with `python examples/reference_gallery/render.py`, or add `--minimal`; add `--update-previews` to refresh these README images. The [reference-gallery instructions](examples/reference_gallery/README.md) explain where to find the combined PDF, individual exports and lorem ipsum article proofs. All 16 figures are 6.75 inches wide; M2 and M3 were rearranged (4 × 2 and 2 × 1 panels) to fit.
 
 ### Reusable starter templates
 

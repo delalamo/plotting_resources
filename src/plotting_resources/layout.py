@@ -247,6 +247,9 @@ def finish(f, *, title='', subtitle='', source='', notes='', legend=True, legend
     new_height = (y + pad_y) / 72
     shift = new_height - chart_top / 72 - high
     full_width = width + 2 * pad_x / 72
+    if full_width > LAYOUT['max_figure_width_in'] + 1e-9:
+        raise ValueError(f'The figure is {full_width:g} in wide; the limit is {LAYOUT["max_figure_width_in"]:g} in. '
+                         'Rearrange panels instead of widening.')
     f.set_size_inches(full_width, new_height)
     for ax, p in zip(f.axes, positions):
         ax.set_position([(p.x0 * width + pad_x / 72) / full_width, (p.y0 * old_height + shift) / new_height,

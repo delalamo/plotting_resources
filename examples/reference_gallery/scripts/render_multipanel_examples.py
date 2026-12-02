@@ -12,6 +12,7 @@ from matplotlib.colors import to_rgb, to_rgba
 from matplotlib.text import Annotation, Text
 
 from common import ROOT, DATA, plots, equal
+from plotting_resources.charts import _value_axis
 
 STYLE, TYPE = plots.STYLE, plots.TYPE
 ERROR = dict(fmt='none', ecolor=STYLE['axis'], elinewidth=STYLE['error'], capsize=0)
@@ -19,15 +20,6 @@ ERROR = dict(fmt='none', ecolor=STYLE['axis'], elinewidth=STYLE['error'], capsiz
 
 def letters(axes):
     return dict(zip(axes, string.ascii_lowercase))
-
-
-def _shift_up(f, extra):
-    """Add `extra` inches below the axes without changing any axes size."""
-    w, h = f.get_size_inches()
-    positions = [ax.get_position().frozen() for ax in f.axes]
-    f.set_size_inches(w, h + extra)
-    for ax, p in zip(f.axes, positions):
-        ax.set_position([p.x0, (p.y0 * h + extra) / (h + extra), p.width, p.height * h / (h + extra)])
 
 
 # --------------------------------------------------------------------------
@@ -66,46 +58,68 @@ def iedb():
 SUBTYPES = ['Only model brute force', 'Only human brute force', 'Neither brute force', 'Both brute force']
 
 
+def _restack(f, axes, gap):
+    """Set the vertical gap (inches) between rows, keeping every axes size."""
+    rows = axes.shape[0]
+    w, h = f.get_size_inches()
+    pos = [[ax.get_position().frozen() for ax in row] for row in axes]
+    ph = pos[0][0].height * h
+    bottom = pos[-1][0].y0 * h
+    top_margin = h - pos[0][0].y1 * h
+    new_h = bottom + rows * ph + (rows - 1) * gap + top_margin
+    f.set_size_inches(w, new_h)
+    for r, row in enumerate(axes):
+        y0 = bottom + (rows - 1 - r) * (ph + gap)
+        for ax, p in zip(row, pos[r]):
+            ax.set_position([p.x0, y0 / new_h, p.width, ph / new_h])
+
+
 def composition():
+    """Prompts in rows, tasks in columns; horizontal stacks so model names fit at text width."""
     models = DATA['brute_force_math']['methods']
-    f, axes = plots.figure(2, 4, width=9.5, sharex=True, sharey=True, panel_height=1.65)
+    tasks = [('brute_force_math', 'math'), ('brute_force_logic', 'logic')]
+    prompts = DATA['brute_force_math']['prompts']
+    colors = [plots.BLUE, plots.BRICK, STYLE['context'], plots.TEAL]
+    f, axes = plots.figure(len(prompts), 2, sharex=True, sharey=True, panel_height=1.05)
+    _restack(f, axes, .42)
+    y = np.arange(len(models))
     arrays = []
-    for row, key in enumerate(('brute_force_math', 'brute_force_logic')):
-        d = DATA[key]
-        assert d['methods'] == models
-        for col, prompt in enumerate(d['prompts']):
+    for row, prompt in enumerate(prompts):
+        for col, (key, task) in enumerate(tasks):
+            d = DATA[key]
+            assert d['methods'] == models and d['prompts'] == prompts
             ax = axes[row, col]
             values = np.array(d['result'][prompt])
-            series = {name: values[:, k] for k, name in enumerate(SUBTYPES)}
-            totals = plots.stacked_bars(ax, [str(i + 1) for i in range(len(models))], series, labels='legend')
-            assert np.allclose(totals, values.sum(1), rtol=0, atol=1e-12)
-            for k, container in enumerate(ax.containers):
-                # Bar heights are stored as (bottom + height) - bottom: equal to within float rounding.
-                assert np.allclose([p.get_height() for p in container], values[:, k], rtol=0, atol=1e-12)
-            # 'Neither' is the context, not a category to compare: gray.
-            for patch in ax.containers[2]:
-                patch.set_facecolor(STYLE['context'])
-            for x, (m, h) in enumerate(values[:, :2]):
-                ax.text(x, m + h + .025, f'{m:.3f}'.replace('0.', '.', 1), ha='center', va='bottom',
+            left = np.zeros(len(models))
+            for k, (name, color) in enumerate(zip(SUBTYPES, colors)):
+                bars = ax.barh(y, values[:, k], left=left, height=STYLE['bar_width'], color=color,
+                               edgecolor=STYLE['panel'], lw=STYLE['stack_separator'], label=name)
+                # Widths are stored as (left + width) - left: equal to within float rounding.
+                assert np.allclose([p.get_width() for p in bars], values[:, k], rtol=0, atol=1e-12)
+                assert np.allclose([p.get_x() for p in bars], left, rtol=0, atol=1e-12)
+                left += values[:, k]
+            for i, (m, h) in enumerate(values[:, :2]):
+                ax.text(m + h + .02, i, f'{m:.3f}'.replace('0.', '.', 1), ha='left', va='center',
                         fontsize=TYPE['annotation_pt'], color=STYLE['ink'])
-            ax.set(ylim=(0, 1.035), yticks=[0, .25, .5, .75, 1])
-            ax.set_yticklabels(['0', '0.25', '0.50', '0.75', '1.00'])
-            plots.panel_title(ax, prompt.replace('Prompt', 'prompt'), string.ascii_lowercase[row * 4 + col])
-            if col == 0:
-                ax.set_ylabel(('Math' if row == 0 else 'Logic') + ' probability')
+            _value_axis(ax, True)
+            ax.set_yticks(y, models)
+            ax.set(xlim=(0, 1.035), xticks=[0, .25, .5, .75, 1])
+            ax.set_xticklabels(['0', '0.25', '0.50', '0.75', '1.00'])
+            plots.panel_title(ax, f"{prompt.replace('Prompt', 'prompt')}, {task}",
+                              string.ascii_lowercase[row * 2 + col])
+            if row == len(prompts) - 1:
+                ax.set_xlabel('Probability')
             arrays.append(values)
-    _shift_up(f, .22)
-    key = '   '.join(f'{i + 1}  {m}' for i, m in enumerate(models))
-    first, second = '   '.join(key.split('   ')[:4]), '   '.join(key.split('   ')[4:])
-    left = axes[1, 0].get_position().x0
-    f.text(left, .04 / f.get_figheight(), f'Models:  {first}\n{second}', ha='left', va='bottom',
-           fontsize=TYPE['annotation_pt'], color=STYLE['text2'], linespacing=1.4)
-    return f, dict(layout='2 x 4', models=models, subtypes=SUBTYPES, segment_count=int(sum(a.size for a in arrays)),
+    if not axes[0, 0].yaxis_inverted():
+        axes[0, 0].invert_yaxis()
+    return f, dict(layout='4 x 2 (prompts x tasks)', models=models, subtypes=SUBTYPES,
+                   segment_count=int(sum(a.size for a in arrays)),
                    minimum_stack_total=float(min(a.sum(1).min() for a in arrays)),
                    maximum_stack_total=float(max(a.sum(1).max() for a in arrays)),
-                   results={k: DATA[k]['result'] for k in ('brute_force_math', 'brute_force_logic')},
-                   adaptation='Four R2 colours encode the brute-force category (gray for neither); models are '
-                              'numbered on the x-axis with a key, replacing seven model colours and hatching.')
+                   results={k: DATA[k]['result'] for k, _ in tasks},
+                   adaptation='Eight panels as 4 prompts x 2 tasks with horizontal stacks, so full model names '
+                              'replace the numbered key at text width. Four R2 colours encode the brute-force '
+                              'category (gray for neither).')
 
 
 # --------------------------------------------------------------------------
@@ -125,15 +139,10 @@ def concept():
     spec = importlib.util.spec_from_file_location('upstream_concept', ROOT / 'upstream/figure_VIGIL/plot_concept.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    f, axes = plots.figure(1, 2, width=9.5, panel_height=2.6, grid='y')
-    left, right = axes[0]
-    # Give the schematic more width; both panels keep their top and bottom edges.
-    pl, pr = left.get_position(), right.get_position()
-    total = pr.x1 - pl.x0
-    gap = pr.x0 - pl.x1
-    split = pl.x0 + (total - gap) * .4
-    left.set_position([pl.x0, pl.y0, split - pl.x0, pl.height])
-    right.set_position([split + gap, pr.y0, pr.x1 - split - gap, pr.height])
+    # Stacked so both panels use the full text width; the schematic keeps its aspect.
+    f, axes = plots.figure(2, 1, panel_height=2.3, grid='y')
+    left, right = axes[0, 0], axes[1, 0]
+    _restack(f, axes, .62)
 
     x = np.linspace(0, 1, 1000)
     values = [module._gauss(x, .30, .07), .30 * module._gauss(x, .30, .12) + .22, module._gauss(x, .72, .07)]
@@ -212,7 +221,7 @@ def concept():
     right.set_yticks([])
     plots.panel_title(right, 'Illustrative representation space', 'b')
     assert before == geometry(right)
-    return f, dict(layout='1 x 2', distribution_points=3000, manifold_seed=42, manifold_points=5200,
+    return f, dict(layout='2 x 1', distribution_points=3000, manifold_seed=42, manifold_points=5200,
                    source_manifold_geometry_sha256=before, geometry_preserved=True,
                    adaptation='Recoloured to R2 (cobalt, brick, gray) with R2 type; curves, point coordinates '
                               'and trajectories are unchanged.')
@@ -304,18 +313,16 @@ SPECS = [
                'start at zero and share one scale. Cobalt marks the method of interest; gray methods are comparisons.',
          panels=3, builder=iedb),
     dict(id='M2', slug='brute-force-eight-panels', title='Brute-Force Composition Across Prompts and Tasks',
-         subtitle='Probability of each brute-force category for seven models, four prompts, math and logic',
+         subtitle='Probability of each brute-force category for seven models under four prompts, on math and logic tasks',
          source='Source: Chen Liu, figures4papers / figure_Brainteaser/plot_brute_force.py. CC BY-NC 4.0.',
-         notes='Notes: Numbers above each bar give the only-model brute-force probability (cobalt segment). '
-               'Stack totals of 0.999-1.001 reflect source rounding and are not normalised. '
-               'A documented wide exception: eight panels of seven labelled bars.',
-         panels=8, builder=composition, finish=dict(legend_cols=4)),
+         notes='Notes: Numbers beside each bar give the only-model brute-force probability (cobalt segment). '
+               'Stack totals of 0.999-1.001 reflect source rounding and are not normalised.',
+         panels=8, builder=composition),
     dict(id='M3', slug='concept-two-panels', title='Conditional Distributions and Representation Space',
          subtitle='Original conceptual curves and seed-42 manifold illustration',
          source='Source: Chen Liu, figures4papers / figure_VIGIL/plot_concept.py. CC BY-NC 4.0.',
          notes='Notes: Both panels are illustrative, not measurements. The original curves, point coordinates and '
-               'trajectories are retained; colours, type and annotation placement are restyled. '
-               'A documented wide exception for the annotated schematic.',
+               'trajectories are retained; colours, type and annotation placement are restyled.',
          panels=2, builder=concept),
     dict(id='M4', slug='publication-trends-two-panels', title='Publication Trends in Text-Only and Multimodal Work',
          subtitle='Cumulative publication counts from the repository, November 2022-July 2025',
