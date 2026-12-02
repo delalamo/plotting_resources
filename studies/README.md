@@ -12,9 +12,12 @@ The current authoritative settings are
 `src/plotting_resources/selected_style.json`; the current guide is
 `docs/style-guide.md`.
 
-The main Python study scripts expect the legacy flat working directory. Prepare
-it with the reference-gallery runner, then execute the chosen copied study script
-inside `build/reference-gallery/figures4papers-minimal/`. Some studies depend on
+The main Python study scripts expect the legacy R1 flat working directory, which
+the reference-gallery runner prepared until the gallery was re-rendered in R2 on
+2 December 2026. To rerun a study, check out commit `cbf0e35` (the last commit with
+the R1 gallery workspace), prepare it with `python examples/reference_gallery/render.py`,
+then execute the chosen copied study script inside
+`build/reference-gallery/figures4papers-minimal/`. Some studies depend on
 earlier study outputs and their original settings. Their README files are
 historical records; old absolute/local paths and relative export links are not
 the current installation instructions. Use `docs/setup.md` for current setup.

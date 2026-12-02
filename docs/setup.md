@@ -7,8 +7,9 @@ substitution. If none of these fonts is installed, rendering fails with a clear
 message. Font files are not bundled with the repository; PDFs embed the fonts used
 in each figure.
 
-The reference gallery reproduces the reviewed R1 figures. Its validation expects
-Arial itself and the original font metrics.
+The reference gallery renders its 16 figures in R2 with the same font fallback.
+Its checks cover data, text bounds, overlaps and embedded fonts, not exact
+heights, so they pass with Arial or a metric-compatible substitute.
 
 From the repository root:
 
@@ -35,7 +36,7 @@ Outputs:
 |---|---|
 | `python templates/line_plot.py` | `build/templates/line_plot.pdf`, `.png`, `.svg` and layout report |
 | `python templates/render_all.py` | All thirteen examples, combined PDF, HTML gallery and portable source ZIP in `build/templates/` |
-| `python examples/reference_gallery/render.py` | R1 16-figure reference gallery and article proof in `build/reference-gallery/figures4papers-minimal/` |
+| `python examples/reference_gallery/render.py` | R2 16-figure reference gallery and article proof in `build/reference-gallery/figures4papers-minimal/` |
 
 Set `PAPER_OUTPUT_DIR` to change the template export directory. The library can
 also be installed in another project with `pip install /path/to/plotting_resources`.

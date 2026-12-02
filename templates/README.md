@@ -78,7 +78,7 @@ Units, appropriate axis limits, the meaning of error bars, statistical calculati
 python templates/render_all.py
 ```
 
-This runs all thirteen starters, checks embedded fonts, sizes and text bounds in their PDFs, and produces a combined PDF, HTML gallery and portable ZIP. It does not regenerate or change the approved reference gallery. Set `PAPER_OUTPUT_DIR` to write exports elsewhere.
+This runs all thirteen starters, checks embedded fonts, sizes and text bounds in their PDFs, and produces a combined PDF, HTML gallery and portable ZIP. It does not regenerate the reference gallery. Set `PAPER_OUTPUT_DIR` to write exports elsewhere.
 
 ## Existing scripts are still useful
 
@@ -88,7 +88,6 @@ This runs all thirteen starters, checks embedded fonts, sizes and text bounds in
 | `render_multipanel_examples.py` | Rebuild the four original repository multi-panel examples, including the custom concept illustration |
 | `render_article_context.py` | Put those saved figures into lorem ipsum article pages |
 | `build_gallery.py` | Assemble their downloadable gallery, combined PDF and source archive |
-| `figure_height.py` | Reproduce the approved dimensions of the historical reference figures |
 | `render_*study.py`, `render_*options.py`, `render_*sweep.py` | Preserve earlier palette, background and typography explorations |
 
-Use these starters for new data. Keep the existing renderers for exact reproduction of the reviewed R1 examples; they read the frozen R1 settings. `minimal_theme.py` is the old beige/Helvetica theme and is not the current default.
+Use these starters for new data. The reference-gallery renderers draw their figures with the same library and settings. `minimal_theme.py` is the old beige/Helvetica theme and is not the current default.

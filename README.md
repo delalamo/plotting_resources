@@ -14,7 +14,7 @@ Complete figures default to **6.75 inches**, matching the article text column. T
 - [Style guide](docs/style-guide.md): exact colors, typography, marks, dimensions and spacing.
 - [Editable starters](templates/README.md): thirteen scripts for common plot types; replace data and captions.
 - [Setup](docs/setup.md) and [adopted decisions](docs/decisions.md).
-- [Reference gallery](examples/reference_gallery/README.md): the 16 reviewed figures and lorem ipsum article proofs, kept as the record of the earlier R1 style.
+- [Reference gallery](examples/reference_gallery/README.md): 16 reference figures from real and synthetic data, with lorem ipsum article proofs, rendered in R2.
 - [Design history](studies/README.md): research, earlier studies and decision records.
 
 ![Selected line style](docs/assets/line_plot.png)
@@ -23,15 +23,15 @@ Complete figures default to **6.75 inches**, matching the article text column. T
 
 Every example has a **styled** preview and a **minimal** preview on white. Minimal mode removes figure titles, subtitles, sources and notes while retaining axis/panel labels and legends. These previews are saved in the repository so the links work on GitHub; the scripts regenerate PDF, PNG and SVG exports.
 
-### Reference figures (R1 record)
+### Reference figures
 
-These 16 figures were reviewed in the earlier R1 style (blue plot areas, four-sided frames, 10 pt type). They render from the frozen [R1 settings](examples/reference_gallery/r1-selected-style.json) so they stay reproducible. For new work, use the R2 starters below. The previews show native chart artwork; complete titles, sources and notes accompany the article proofs. The numbering matches the 16-figure article proof. U1–U3 use the Urban Institute’s example data; T1–T2, H1, P1–P2 and M1–M4 adapt the original figures4papers code/data. T3 and H2–H4 are synthetic demonstrations. Original values and supplied uncertainties are preserved in the source-derived references. [Data and source records](examples/data/README.md) identify the inputs.
+These 16 figures were first reviewed in the R1 style and were re-rendered in R2 on 2 December 2026 with the `plotting_resources` helpers. Every original data array, supplied uncertainty, axis scale and panel count is preserved; the renderers assert the plotted values against the source data. The styled previews are complete figures (title, subtitle, source and notes); minimal previews omit those captions. U1–U3 use the Urban Institute’s example data; T1–T2, H1, P1–P2 and M1–M4 adapt the original figures4papers code/data. T3 and H2–H4 are synthetic demonstrations. [Data and source records](examples/data/README.md) identify the inputs. The R1 renderings remain in the Git history.
 
 | Figure / ID | Example | Previews | Renderer |
 |---|---|---|---|
-| 1 / U1 | Education Accounts for One-Fifth of State and Local Spending | [Styled](docs/assets/examples/references/styled/urban-spending-bars.png) · [Minimal](docs/assets/examples/references/minimal/urban-spending-bars.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
-| 2 / U2 | Trust Fund Depletion Raises Projected Poverty Across Groups | [Styled](docs/assets/examples/references/styled/urban-poverty-paired-bars.png) · [Minimal](docs/assets/examples/references/minimal/urban-poverty-paired-bars.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
-| 3 / U3 | Home-Equity Debt Rebounds but Remains Below Its Earlier Peak | [Styled](docs/assets/examples/references/styled/urban-home-equity-lines.png) · [Minimal](docs/assets/examples/references/minimal/urban-home-equity-lines.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
+| 1 / U1 | Education Accounts for One-Fifth of State and Local Spending | [Styled](docs/assets/examples/references/styled/urban-spending-bars.png) · [Minimal](docs/assets/examples/references/minimal/urban-spending-bars.png) | [Source](examples/reference_gallery/scripts/render_urban_samples.py) |
+| 2 / U2 | Trust Fund Depletion Raises Projected Poverty Across Groups | [Styled](docs/assets/examples/references/styled/urban-poverty-paired-bars.png) · [Minimal](docs/assets/examples/references/minimal/urban-poverty-paired-bars.png) | [Source](examples/reference_gallery/scripts/render_urban_samples.py) |
+| 3 / U3 | Home-Equity Debt Rebounds but Remains Below Its Earlier Peak | [Styled](docs/assets/examples/references/styled/urban-home-equity-lines.png) · [Minimal](docs/assets/examples/references/minimal/urban-home-equity-lines.png) | [Source](examples/reference_gallery/scripts/render_urban_samples.py) |
 | 4 / T1 | VIGIL Maintains the Highest Score After Post-Training | [Styled](docs/assets/examples/references/styled/template-posttraining-lines.png) · [Minimal](docs/assets/examples/references/minimal/template-posttraining-lines.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
 | 5 / T2 | ImmunoStruct Leads the IEDB AUROC Comparison | [Styled](docs/assets/examples/references/styled/template-iedb-bars.png) · [Minimal](docs/assets/examples/references/minimal/template-iedb-bars.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
 | 6 / T3 | A Highlighted Method Can Sit Within the Comparison Group | [Styled](docs/assets/examples/references/styled/template-emphasis-lines.png) · [Minimal](docs/assets/examples/references/minimal/template-emphasis-lines.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
@@ -39,14 +39,14 @@ These 16 figures were reviewed in the earlier R1 style (blue plot areas, four-si
 | 8 / H2 | Learning Curves | [Styled](docs/assets/examples/references/styled/focus-learning-curves.png) · [Minimal](docs/assets/examples/references/minimal/focus-learning-curves.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
 | 9 / H3 | A Trajectory in Context | [Styled](docs/assets/examples/references/styled/focus-reference-trajectories.png) · [Minimal](docs/assets/examples/references/minimal/focus-reference-trajectories.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
 | 10 / H4 | Crossing Response Curves | [Styled](docs/assets/examples/references/styled/focus-parameter-response.png) · [Minimal](docs/assets/examples/references/minimal/focus-parameter-response.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
-| 11 / P1 | Method Comparison Across Models and Benchmarks | [Styled](docs/assets/examples/references/styled/repository-radar.png) · [Minimal](docs/assets/examples/references/minimal/repository-radar.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
-| 12 / P2 | Post-Training Performance with the R1 Categorical Palette | [Styled](docs/assets/examples/references/styled/repository-posttraining.png) · [Minimal](docs/assets/examples/references/minimal/repository-posttraining.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
-| 13 / M1 | IEDB Benchmark Comparison | [Styled](docs/assets/examples/references/styled/iedb-three-metrics.png) · [Minimal](docs/assets/examples/references/minimal/iedb-three-metrics.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
+| 11 / P1 | VIGIL Scores Highest on Every Model and Benchmark | [Styled](docs/assets/examples/references/styled/repository-radar.png) · [Minimal](docs/assets/examples/references/minimal/repository-radar.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
+| 12 / P2 | Post-Training Performance with the R2 Categorical Palette | [Styled](docs/assets/examples/references/styled/repository-posttraining.png) · [Minimal](docs/assets/examples/references/minimal/repository-posttraining.png) | [Source](examples/reference_gallery/scripts/render_reference_collection.py) |
+| 13 / M1 | ImmunoStruct Leads on All Three IEDB Metrics (lollipop small multiples) | [Styled](docs/assets/examples/references/styled/iedb-three-metrics.png) · [Minimal](docs/assets/examples/references/minimal/iedb-three-metrics.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 | 14 / M2 | Brute-Force Composition Across Prompts and Tasks | [Styled](docs/assets/examples/references/styled/brute-force-eight-panels.png) · [Minimal](docs/assets/examples/references/minimal/brute-force-eight-panels.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 | 15 / M3 | Conditional Distributions and Representation Space | [Styled](docs/assets/examples/references/styled/concept-two-panels.png) · [Minimal](docs/assets/examples/references/minimal/concept-two-panels.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 | 16 / M4 | Publication Trends in Text-Only and Multimodal Work | [Styled](docs/assets/examples/references/styled/publication-trends-two-panels.png) · [Minimal](docs/assets/examples/references/minimal/publication-trends-two-panels.png) | [Source](examples/reference_gallery/scripts/render_multipanel_examples.py) |
 
-Regenerate the references with `python examples/reference_gallery/render.py`, or add `--minimal`. The [reference-gallery instructions](examples/reference_gallery/README.md) explain where to find the combined PDF, individual exports and lorem ipsum article proofs. Figures 11, 12 and 16 use text width; the three dense multi-panel exceptions are documented in the [style guide](docs/style-guide.md).
+Regenerate the references with `python examples/reference_gallery/render.py`, or add `--minimal`; add `--update-previews` to refresh these README images. The [reference-gallery instructions](examples/reference_gallery/README.md) explain where to find the combined PDF, individual exports and lorem ipsum article proofs. All figures use the 6.75-inch text width except M2 and M3, which are documented 10-inch exceptions (9.5-inch charts).
 
 ### Reusable starter templates
 
@@ -109,14 +109,14 @@ python templates/render_all.py --minimal
 python examples/reference_gallery/render.py --minimal
 ```
 
-The reference runner regenerates original source data at native scale, with font, bounds, overlap and data checks. Figures 11, 12 and 16 use text width. The three dense retained exceptions use an explicitly documented wider layout. No saved export is needed to rebuild the current gallery.
+The reference runner regenerates every figure from its source data at native scale, with data, font, bounds, overlap and panel-count checks. None of the checks depends on exact figure heights, so the build is stable across fonts and Matplotlib versions. No saved export is needed.
 
 ## Repository layout
 
 ```text
 src/plotting_resources/       Shared R2 theme, chart helpers, measured layout/export, selected_style.json
 templates/                   Thirteen editable starters and the collection runner
-examples/reference_gallery/  Reproducible R1 reference renderers and frozen R1 settings
+examples/reference_gallery/  R2 renderers for the 16 reference figures and article proofs
 examples/data/               Reference inputs and provenance
 docs/                        Style guide, decisions, setup and curated previews
 studies/                     Historical research, scripts and small decision records

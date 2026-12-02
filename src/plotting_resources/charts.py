@@ -175,6 +175,14 @@ def area(ax, x, y, label, *, index=0, color=None, alpha=None):
 # --------------------------------------------------------------------------
 # Bars
 # --------------------------------------------------------------------------
+def _bold_tick(axis, index):
+    """Bold the category label at index, also on shared axes whose labels are hidden."""
+    tick = axis.get_major_ticks()[index]
+    for label in (tick.label1, tick.label2):
+        label.set_fontweight('bold')
+        label.set_color(STYLE['ink'])
+
+
 def _value_axis(ax, horizontal):
     """Move the baseline and grid to the value axis of a bar chart."""
     if horizontal:
@@ -222,10 +230,8 @@ def bars(ax, labels, values, *, errors=None, horizontal=False, highlight=None, c
         if np.all(values >= 0):
             ax.set_ylim(bottom=0)
         ax.tick_params(axis='x', length=0)
-    tick_labels = ax.get_yticklabels() if horizontal else ax.get_xticklabels()
     if highlight is not None:
-        tick_labels[highlight].set_fontweight('bold')
-        tick_labels[highlight].set_color(STYLE['ink'])
+        _bold_tick(ax.yaxis if horizontal else ax.xaxis, highlight)
     if value_format is not None:
         for i, (v, e) in enumerate(zip(values, err)):
             focus = i == highlight
@@ -317,9 +323,7 @@ def lollipop(ax, labels, values, *, highlight=None, value_format='.2f'):
         ax.invert_yaxis()
     _value_axis(ax, True)
     if highlight is not None:
-        t = ax.get_yticklabels()[highlight]
-        t.set_fontweight('bold')
-        t.set_color(STYLE['ink'])
+        _bold_tick(ax.yaxis, highlight)
     if np.all(values >= 0):
         ax.set_xlim(left=0)
 

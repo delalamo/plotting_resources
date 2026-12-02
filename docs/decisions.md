@@ -19,7 +19,7 @@ The complete specification is in [style-guide.md](style-guide.md); executable se
 | Outer padding | 18 pt left and right; 13.5 pt top and bottom |
 | Minimal mode | White surfaces; no figure title, subtitle, source or notes |
 | Math | Arial letters; STIX only for missing symbols |
-| Reference gallery | Retained as the R1 record; renders from `examples/reference_gallery/r1-selected-style.json` |
+| Reference gallery | Re-rendered in R2 with the library helpers and live settings; M1 as lollipop small multiples; P1 keeps its original per-benchmark radial scales; M2 and M3 are 10-inch exceptions |
 
 ## Superseded
 

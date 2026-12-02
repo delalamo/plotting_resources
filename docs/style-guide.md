@@ -162,6 +162,6 @@ R2 replaces the following R1 settings:
 - Legends below the chart.
 - Dashed gray emphasis references.
 
-The [16-figure reference gallery](../examples/reference_gallery/README.md) remains the reviewed record of R1. It renders from the frozen [R1 settings](../examples/reference_gallery/r1-selected-style.json). The R1 guide is preserved in the Git history (`docs/style-guide.md` before 2 December 2026); earlier studies are under [studies](../studies/README.md).
+The [16-figure reference gallery](../examples/reference_gallery/README.md) was reviewed in R1 and re-rendered in R2 on 2 December 2026; it renders from the live settings. The R1 settings are kept in [r1-selected-style.json](../examples/reference_gallery/r1-selected-style.json) for the record, and the R1 renderings are in the Git history. The R1 guide is preserved in the Git history (`docs/style-guide.md` before 2 December 2026); earlier studies are under [studies](../studies/README.md).
 
 Original example code and data: [Chen Liu, figures4papers](https://github.com/ChenLiu-1996/figures4papers), under [CC BY-NC 4.0](../third_party/figures4papers/LICENSE).

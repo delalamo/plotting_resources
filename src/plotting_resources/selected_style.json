@@ -3,7 +3,7 @@
   "selected_on": "2026-12-02",
   "style_id": "R2",
   "name": "R2: white plot area, typographic hierarchy, cobalt/brick/saffron",
-  "supersedes": "R1 (frozen in examples/reference_gallery/r1-selected-style.json)",
+  "supersedes": "R1 (recorded in examples/reference_gallery/r1-selected-style.json)",
   "review": "studies/style-review-2026-12/README.md",
   "guide": "docs/style-guide.md",
   "typography": {

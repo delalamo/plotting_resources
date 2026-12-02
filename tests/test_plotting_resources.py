@@ -159,6 +159,17 @@ class PlottingResourcesTests(unittest.TestCase):
             self.assertEqual(mpl.rcParams['figure.facecolor'], plots.STYLE['canvas'])
         self.assertEqual(mpl.rcParams['axes.facecolor'], before)
 
+    def test_lollipop_small_multiples_share_method_labels(self):
+        f, axes = plots.figure(1, 3, sharey=True)
+        names = ['Baseline', 'Other', 'Ours']
+        for j, ax in enumerate(axes[0]):
+            plots.lollipop(ax, names, [.5 + j / 10, .6, .9], highlight=2)
+        f.canvas.draw()
+        left = [t for t in axes[0, 0].get_yticklabels() if t.get_text()]
+        self.assertEqual([t.get_text() for t in left], names)
+        self.assertEqual(left[2].get_fontweight(), 'bold')
+        self.assertFalse(any(t.get_visible() and t.get_text() for t in axes[0, 1].get_yticklabels()))
+
 
 if __name__ == '__main__':
     unittest.main()
