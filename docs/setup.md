@@ -1,8 +1,14 @@
 # Setup and regeneration
 
-Python 3.10 or newer is required. Arial Regular, Bold and Italic must be installed
-on the machine; the renderer fails clearly if they are missing. Arial font files
-are not bundled with the repository. PDFs embed the fonts used in each figure.
+Python 3.10 or newer is required. Install Arial Regular, Bold and Italic for final
+exports. Without Arial, the library falls back to Liberation Sans or Arimo, which
+have identical glyph widths, so layouts are unchanged, and it warns about the
+substitution. If none of these fonts is installed, rendering fails with a clear
+message. Font files are not bundled with the repository; PDFs embed the fonts used
+in each figure.
+
+The reference gallery reproduces the reviewed R1 figures. Its validation expects
+Arial itself and the original font metrics.
 
 From the repository root:
 
@@ -28,8 +34,8 @@ Outputs:
 | Command | Output |
 |---|---|
 | `python templates/line_plot.py` | `build/templates/line_plot.pdf`, `.png`, `.svg` and layout report |
-| `python templates/render_all.py` | All nine examples, combined PDF, HTML gallery and portable source ZIP in `build/templates/` |
-| `python examples/reference_gallery/render.py` | Current 16-figure gallery and article proof in `build/reference-gallery/figures4papers-minimal/` |
+| `python templates/render_all.py` | All thirteen examples, combined PDF, HTML gallery and portable source ZIP in `build/templates/` |
+| `python examples/reference_gallery/render.py` | R1 16-figure reference gallery and article proof in `build/reference-gallery/figures4papers-minimal/` |
 
 Set `PAPER_OUTPUT_DIR` to change the template export directory. The library can
 also be installed in another project with `pip install /path/to/plotting_resources`.

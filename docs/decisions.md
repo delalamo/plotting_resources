@@ -1,28 +1,36 @@
 # Adopted plotting decisions
 
-The complete specification is in [style-guide.md](style-guide.md); executable
-settings are in `src/plotting_resources/selected_style.json`.
+The complete specification is in [style-guide.md](style-guide.md); executable settings are in `src/plotting_resources/selected_style.json`. The current style is **R2**, adopted on 2 December 2026 after the [December 2026 style review](../studies/style-review-2026-12/README.md).
 
 | Decision | Selected setting |
 |---|---|
-| Palette | R1 cobalt, brick and gold, with the recorded categorical extensions |
-| Plot background | Option A, `#D8E8F4` |
-| Full figure background | `#EDF4F9` |
-| Figure typography | Arial, 10 pt; bold figure/panel/axis titles only |
-| Sources and notes | Arial Regular, 8 pt, selected 16 November 2026 |
-| Outer padding | 18 pt left/right; 13.5 pt above title and below final note |
-| Legends | Below plot/axis labels, with 7.5 pt clearance |
-| Emphasis | Solid cobalt focus, opaque dashed gray comparisons |
-| Reference height | Use the approved compact height; reflow labels when width changes, without shrinking text |
-| Default width | 6.25 in native chart; 6.75 in complete padded figure, equal to article text width. Applies to figures 11, 12 and 16. |
-| Wide exceptions | M1 dense labeled bars, M2 eight-panel grid, M3 annotated concept schematic |
-| Minimal mode | White figure and plot backgrounds; no figure title, subtitle, source or notes; retain axis/panel labels and legends |
-| Math | Arial/Arial Italic letters, STIX only for missing symbols; conventional reduced scripts |
-| Retained gallery | 16 figures / 27 panels; includes the four native multi-panel figures |
-| Exclusions | 3D sphere and manually assembled repository composites |
+| Surfaces | White plot area; pale-blue `#EEF3F8` figure block |
+| Frame and grid | No box frame; 0.8 pt baseline; solid 0.6 pt `#E1E5E9` grid on the value axis |
+| Typography | Arial hierarchy: 11 pt bold title, 9.5 pt subtitle, 9 pt regular axis titles, 8.5 pt ticks, 7.5 pt source and notes |
+| Font fallback | Liberation Sans or Arimo (identical glyph widths to Arial), with a warning, when Arial is missing |
+| Y-axis title | Horizontal, above the tick labels; rotated when the panel has a title |
+| Palette | R2: cobalt `#1D5591`, brick `#C8463A`, saffron `#DDA52A`, teal `#2A8C7D`, orchid `#C77CAB`, sky `#7FB1DC`; six categories at most; text-safe label variants |
+| Continuous scales | Cobalt sequential; brick–cobalt diverging centred at zero |
+| Labels and legends | Direct end labels by default; otherwise a legend above the chart |
+| Emphasis | 2.4 pt cobalt focus with markers; solid 1.1 pt gray references, all labelled |
+| Bars | No outlines; white gaps between grouped bars and stacked segments |
+| Panel letters | 11 pt bold, lowercase |
+| Width | 6.25 in native chart; 6.75 in complete figure, equal to the article text width |
+| Outer padding | 18 pt left and right; 13.5 pt top and bottom |
+| Minimal mode | White surfaces; no figure title, subtitle, source or notes |
+| Math | Arial letters; STIX only for missing symbols |
+| Reference gallery | Retained as the R1 record; renders from `examples/reference_gallery/r1-selected-style.json` |
 
-Earlier beige palettes, cool-only alternatives, above-plot legends, 50%-height
-blocks and 6/7 pt footer alternatives are historical studies, not active defaults.
-The reference renderers preserve original source arrays and supplied uncertainty.
-New starter data are explicitly synthetic. Interactive chart behavior has not
-been adopted as a requirement; current production exports are PDF, PNG and SVG.
+## Superseded
+
+| Earlier decision | Superseded by |
+|---|---|
+| R1 palette (cobalt `#285F96`, brick `#B9413A`, old gold `#A68517`, plus six extensions) | R2 palette |
+| Plot background `#D8E8F4`, figure `#EDF4F9` | White plot area, `#EEF3F8` figure block |
+| Four-sided `#566C7B` frame; dotted xy grid | Baseline plus solid value-axis grid |
+| Uniform 10 pt Arial; bold axis titles; 8 pt footer | R2 type hierarchy |
+| Legends below the chart | Direct labels, or a legend above the chart |
+| Dashed gray emphasis references | Solid, labelled gray references |
+| Regular-weight panel letters | Bold panel letters |
+
+Earlier beige palettes, cool-only alternatives, 50%-height blocks and 6/7 pt footer alternatives remain historical studies. Interactive chart behaviour has not been adopted; production exports are PDF, PNG and SVG.

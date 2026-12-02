@@ -19,36 +19,37 @@ This creates `my_plot.pdf`, `my_plot.png` and `my_plot.svg` in `build/templates/
 
 Add `--minimal` to any command to remove the title, subtitle, source and notes and use white figure and plot backgrounds. Axis/panel labels, legends, colors, fonts and marks remain. Minimal output is saved separately under `build/templates/minimal/`. With direct library use, call `plots.export(f, path, minimal=True, ...)`.
 
-**Arial Regular, Bold and Italic must be installed.** The renderer reports a missing font instead of silently substituting one. Fonts are embedded in PDFs. The existing local environment also works:
-
-```sh
-MPLCONFIGDIR=/private/tmp/figures4papers-mpl /private/tmp/figures4papers-venv/bin/python templates/line_plot.py
-```
+**Install Arial Regular, Bold and Italic for final exports.** Without them, the library uses Liberation Sans or Arimo, which have identical glyph widths, and prints a warning. Fonts are embedded in PDFs.
 
 ## Pick a starter
 
 | File | Use it for | Inputs you replace |
 |---|---|---|
-| [line_plot.py](line_plot.py) | Several categorical line series | X values; named Y arrays |
-| [emphasis_lines.py](emphasis_lines.py) | One blue series against gray baselines | X values; focus array; named comparisons |
+| [line_plot.py](line_plot.py) | Several categorical line series, with optional uncertainty bands and end labels | X values; named Y arrays; optional spreads |
+| [emphasis_lines.py](emphasis_lines.py) | One cobalt series against labelled gray baselines | X values; focus array; named comparisons |
 | [horizontal_bars.py](horizontal_bars.py) | Ranked bars, optional errors, one highlighted entry | Category labels; values; errors; highlighted index |
 | [grouped_bars.py](grouped_bars.py) | Several methods per category | Categories; named value/error arrays |
-| [stacked_bars.py](stacked_bars.py) | Composition or probability stacks | Categories; named component arrays |
-| [area_plot.py](area_plot.py) | Publication trends or cumulative series | X values; named cumulative arrays |
+| [stacked_bars.py](stacked_bars.py) | Composition or probability stacks; ordered components use a light-to-dark scale | Categories; named component arrays; `ORDERED` |
+| [area_plot.py](area_plot.py) | Publication trends or cumulative series, with an optional annotated event | X values; named cumulative arrays; event |
 | [multi_panel.py](multi_panel.py) | A shared-scale panel grid | Row/column count; one dataset per panel |
-| [radar_plot.py](radar_plot.py) | Profiles measured on one common scale | Dimension names; named score arrays; limits |
+| [scatter_plot.py](scatter_plot.py) | Grouped points with a y = x reference | Named (x, y) arrays |
+| [heatmap.py](heatmap.py) | Correlation or other matrices; diverging scale for signed values | Matrix; row/column labels |
+| [distribution.py](distribution.py) | Replicate values per group with box summaries | Named arrays of observations; reference level |
+| [dot_plot.py](dot_plot.py) | Several series across dimensions on one shared axis | Dimension names; named score arrays |
+| [radar_plot.py](radar_plot.py) | Profiles measured on one common scale (prefer dot_plot.py) | Dimension names; named score arrays; limits |
 | [custom_panels.py](custom_panels.py) | Diagrams, equations, scatter plots or mixed panels | Ordinary Matplotlib drawing commands inside each panel |
 
 Every starter has clearly named `TITLE`, `SUBTITLE`, `SOURCE` and `NOTES` fields. The samples are synthetic; replace their source and uncertainty descriptions when using real results. For vertical single-series bars, copy `horizontal_bars.py`, use `horizontal=False`, and put the value-axis label on the y axis.
 
 ## What is automatic
 
-- Arial at 10 pt for plotting text; bold figure/panel/axis titles; regular 8 pt source and notes.
-- Selected R1 colors, cobalt emphasis with gray baselines, `#D8E8F4` plot backgrounds and `#EDF4F9` figure backgrounds.
-- Line weights, error-bar caps, marker sizes, bar outlines, four-sided frames and dotted grids.
-- A shared legend below the plotted content and axis labels; duplicate legend entries are removed. Legend columns decrease if the labels would exceed the figure width.
-- Wrapped headings and footnotes, measured label margins, and equal 13.5 pt top/bottom padding. The canvas fits the content without shrinking the text.
-- Native-size vector PDFs, 300 dpi PNGs and SVGs. SVGs containing math use outlined text to preserve glyphs on other systems.
+- **Typography:** an Arial hierarchy. Bold 11 pt title, 9.5 pt subtitle, regular 9 pt axis titles, 8.5 pt tick labels, 7.5 pt source and notes, and bold 11 pt panel letters.
+- **Colour:** the R2 palette, with text-safe label variants and sequential and diverging scales for matrices. White plot areas sit on a `#EEF3F8` figure block.
+- **Structure:** no box frame, a solid hairline grid and a dark baseline.
+- **Y-axis titles** are moved above the axis, horizontally, when the figure is finished. Panels with titles keep a rotated y-axis title.
+- **Labels and legends:** `end_labels()` labels series directly, spacing the labels so they don't overlap. Otherwise a shared legend sits above the chart, with duplicate entries removed and fewer columns if the labels are too wide.
+- **Layout:** headings and footnotes wrap, label margins are measured, and the top and bottom padding are an equal 13.5 pt. The canvas fits the content without shrinking the text.
+- **Exports:** native-size vector PDFs, 300 dpi PNGs and SVGs. SVGs containing math use outlined text to preserve glyphs on other systems.
 
 The native chart defaults are 6.25 inches wide with a 2.2-inch-high axes region; multi-panel charts also default to 6.25 inches wide, with 1.65-inch-high panels. The complete exported figure adds 18 pt of padding on each side, making its default total width 6.75 inches, matching the article text column. Use a wider override only when the contents cannot remain readable at text width. These are reusable starting proportions close to the approved compact examples. The prior 75% comparison was relative to specific old figures, not a universal percentage to apply to new datasets. Figure height grows as needed for labels, legends and notes. Override `width` or `panel_height` in `ps.figure(...)` when the content needs more space; text and strokes remain the same physical size.
 
@@ -77,7 +78,7 @@ Units, appropriate axis limits, the meaning of error bars, statistical calculati
 python templates/render_all.py
 ```
 
-This runs all nine starters, checks embedded fonts, sizes and text bounds in their PDFs, and produces a combined PDF, HTML gallery and portable ZIP. It does not regenerate or change the approved reference gallery. Set `PAPER_OUTPUT_DIR` to write exports elsewhere.
+This runs all thirteen starters, checks embedded fonts, sizes and text bounds in their PDFs, and produces a combined PDF, HTML gallery and portable ZIP. It does not regenerate or change the approved reference gallery. Set `PAPER_OUTPUT_DIR` to write exports elsewhere.
 
 ## Existing scripts are still useful
 
@@ -90,4 +91,4 @@ This runs all nine starters, checks embedded fonts, sizes and text bounds in the
 | `figure_height.py` | Reproduce the approved dimensions of the historical reference figures |
 | `render_*study.py`, `render_*options.py`, `render_*sweep.py` | Preserve earlier palette, background and typography explorations |
 
-Use these new starters for new data. Keep the existing renderers for exact reproduction of the reviewed examples. `minimal_theme.py` is the old beige/Helvetica theme and is not the current default.
+Use these starters for new data. Keep the existing renderers for exact reproduction of the reviewed R1 examples; they read the frozen R1 settings. `minimal_theme.py` is the old beige/Helvetica theme and is not the current default.

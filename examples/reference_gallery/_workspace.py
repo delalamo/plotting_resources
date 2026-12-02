@@ -3,6 +3,10 @@
 The legacy renderers expect inputs, sibling scripts and outputs under one root.
 Copying them into build/ preserves their proven layout without writing generated
 files into the tracked source directories. No saved export is required.
+
+The reference gallery is the reviewed record of the R1 style. It renders from
+the frozen R1 settings in r1-selected-style.json, not from the package's
+current R2 settings, so its outputs stay reproducible.
 """
 from pathlib import Path
 import shutil
@@ -30,7 +34,7 @@ def prepare(minimal=False):
     for folder in [REPO/'studies/scripts',REPO/'examples/reference_gallery/scripts']:
         for path in folder.glob('*.py'):shutil.copyfile(path,WORK/path.name)
     for name in ['pyproject.toml','LICENSE']:shutil.copyfile(REPO/name,WORK/name)
-    shutil.copyfile(REPO/'src/plotting_resources/selected_style.json',WORK/'selected-style.json')
+    shutil.copyfile(Path(__file__).resolve().parent/'r1-selected-style.json',WORK/'selected-style.json')
     shutil.copyfile(REPO/'docs/style-guide.md',WORK/'README.md')
     (WORK/'paper_style.py').write_text('"""Compatibility import; the maintained implementation is the package."""\nfrom plotting_resources import *\n')
     settings=json.loads((WORK/'selected-style.json').read_text())

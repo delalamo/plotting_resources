@@ -1,6 +1,9 @@
-"""Reusable scientific plotting in the selected R1/S3 style."""
-from .theme import ROOT,SETTINGS,STYLE,TYPE,LAYOUT,COLORS,BLUE,BRICK,GOLD,apply_theme,style_axes
-from .charts import figure,panel_title,line,emphasis_lines,bars,grouped_bars,stacked_bars,area,radar
-from .layout import finish,export
+"""Reusable scientific plotting in the selected R2 style."""
+from .theme import (ROOT, SETTINGS, STYLE, TYPE, LAYOUT, PALETTE, EMPHASIS, COLORS, LABEL_COLORS, BLUE, BRICK, GOLD,
+                    TEAL, ORCHID, SKY, COBALT, SAFFRON, SEQUENTIAL, DIVERGING, apply_theme, style, style_axes,
+                    font_family, contrast, text_safe)
+from .charts import (figure, panel_title, rotated_ylabel, end_labels, reference_line, line, band, emphasis_lines,
+                     area, bars, grouped_bars, stacked_bars, lollipop, scatter, distribution, heatmap, dot_plot, radar)
+from .layout import finish, export
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

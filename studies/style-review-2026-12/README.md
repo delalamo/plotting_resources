@@ -7,7 +7,10 @@ This review covers the selected style: R1 palette, S3 structure, option-A blue b
 - Regenerate with `python studies/style-review-2026-12/render_comparisons.py`; it also needs `pip install colorspacious`.
 - If Arial is missing, the script uses Liberation Sans, which has the same glyph widths, under the name Arial.
 
-Nothing here changes the current defaults. Each recommendation below stands on its own, so you can adopt them individually.
+**Status: adopted.** These recommendations became the R2 default on 2 December 2026; see [docs/style-guide.md](../../docs/style-guide.md).
+- The comparison images record the R1 library before that change.
+- `render_comparisons.py` and `proposed_style.py` reproduce them only against the R1 library at commit `c47f12e`. Run `git checkout c47f12e` first.
+- Each recommendation below stands on its own, so you can adopt them individually.
 
 ---
 
