@@ -1,4 +1,6 @@
-# Current reference gallery
+# Reference gallery (R1 record)
+
+These 16 figures were reviewed in the R1 style, which the R2 style replaced on 2 December 2026. The renderers read the frozen [R1 settings](r1-selected-style.json), not the package's current settings, so they reproduce the reviewed figures exactly. For new figures, use the [R2 starters](../../templates/README.md).
 
 Run `python examples/reference_gallery/render.py` from the repository root after [installation](../../docs/setup.md). Add `--minimal` for white backgrounds and no figure title, subtitle, source or notes. Both modes retain axis/panel labels, legends and all original values. Outputs are separate.
 

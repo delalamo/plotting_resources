@@ -4,6 +4,8 @@
   plus the original beige-theme adapters.
 - `records/`: saved study settings, data, source notes, measurements and decisions.
   Historical settings are snapshots, not the current default.
+- `style-review-2026-12/`: December 2026 critique of the selected R1 style with
+  side-by-side comparisons against a proposed R2 revision.
 - `early/`: the earlier R/style investigations preserved in their original form.
 
 The current authoritative settings are
