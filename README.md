@@ -11,6 +11,7 @@ The selected style is **R2** (adopted 2 December 2026):
 
 Complete figures are **at most 6.75 inches** wide (a hard limit: the ICML/CVPR two-column text width), so they are never scaled down when placed. The [December 2026 style review](studies/style-review-2026-12/README.md) explains each change with side-by-side comparisons.
 
+- **[Browse all example plots](docs/examples.md)**: every reference figure and template, styled and minimal side by side.
 - [Style guide](docs/style-guide.md): exact colors, typography, marks, dimensions and spacing.
 - [Editable starters](templates/README.md): thirteen scripts for common plot types; replace data and captions.
 - [Setup](docs/setup.md) and [adopted decisions](docs/decisions.md).
@@ -20,6 +21,8 @@ Complete figures are **at most 6.75 inches** wide (a hard limit: the ICML/CVPR t
 ![Selected line style](docs/assets/line_plot.png)
 
 ## All examples
+
+**[Browse every example as images, styled and minimal side by side →](docs/examples.md)**
 
 Every example has a **styled** preview and a **minimal** preview on white. Minimal mode removes figure titles, subtitles, sources and notes while retaining axis/panel labels and legends. These previews are saved in the repository so the links work on GitHub; the scripts regenerate PDF, PNG and SVG exports.
 
