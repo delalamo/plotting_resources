@@ -76,7 +76,7 @@ In one paragraph: data sit on a **white plot area**, and the pale-blue identity 
 | Uncertainty bands | Series colour, 16% opacity |
 | Area fills | Series colour, 10% opacity, on white so the hue stays true |
 | Bars | Width 0.7; **no outline**. Grouped bars fill 0.8 of the category, separated by 1.2 pt white gaps |
-| Stacked bars | 1 pt white separators; fully opaque; components labelled beside the last bar in stack order |
+| Stacked bars | 1 pt white separators; fully opaque; components labelled to the right of the plot, level with the last bar |
 | Error bars | 0.8 pt `#3A3F44`, 2.5 pt caps (no caps on horizontal bars) |
 | Scatter | 18 pt² markers, 80% opacity, 0.5 pt white edge; colour **and** shape per group |
 | Distributions | Every observation jittered beneath a hollow box (1 pt) with a 2 pt median; whiskers at 1.5 × IQR |
@@ -86,7 +86,10 @@ In one paragraph: data sit on a **white plot area**, and the pale-blue identity 
 
 ## 5. Labels and legends
 
-1. **Label series directly** (`end_labels()`) for two to six lines or areas. Labels are placed when the figure is finished, then spaced so they never overlap.
+1. **Label series directly** (`end_labels()`) for two to six lines or areas. Labels are placed when the figure is finished:
+   - **On the figure block, never straddling the plot.** Each label starts 6 pt to the right of the white plot area, level with its series' last value. The usual 18 pt outer padding follows it.
+   - **Wrapped when long.** Labels wider than 90 pt (a fifth of the native chart width) wrap at word boundaries.
+   - **Spaced by measured height** (at least 11.5 pt between centres), so wrapped labels never overlap.
 2. **Where a legend is needed** (grouped bars, scatter, radar), it sits **above the chart**, left-aligned, between the subtitle and the plot. Pass `legend_position='below'` to place it under the axis labels instead. Inside an empty corner is also fine for scatter plots.
 3. Directly labelled series are left out of the shared legend automatically.
 4. **When every bar carries a value label**, drop the numeric axis (`value_axis=False`).
@@ -102,6 +105,7 @@ In one paragraph: data sit on a **white plot area**, and the pale-blue identity 
 | Title to subtitle | 2 pt |
 | Subtitle to chart content | 11 pt |
 | Top legend to chart | 6 pt |
+| Plot edge to end labels | 6 pt; labels wrap beyond 90 pt |
 | Y-axis title above axis | 5 pt |
 | Chart to source | 10 pt; source to notes 2 pt |
 | Panel gaps | 0.25 in with a shared y-axis; 0.6 in otherwise; 0.615 in between rows |

@@ -76,25 +76,43 @@ def _bounds(f):
 # Deferred placement: end labels and horizontal y-axis titles
 # --------------------------------------------------------------------------
 def _place_end_labels(ax):
+    """Place end labels on the figure block, clear of the plot's right edge.
+
+    Each label keeps its series' y position, starts ``offset_pt`` beyond the
+    plot area (so it never straddles the white plot and the canvas), wraps at
+    ``end_label_max_width_pt`` and is spaced by its measured height.
+    """
     groups = getattr(ax, '_paper_end_labels', None)
     if not groups:
         return
     f = ax.figure
     f.canvas.draw()
+    renderer = f.canvas.get_renderer()
     k = f.dpi / 72
+    size, spacing = TYPE['label_pt'], TYPE['line_spacing']
     for group in groups:
-        items = sorted((ax.transData.transform((x, y))[1], x, y, text, color) for x, y, text, color in group['entries'])
+        items = []
+        for x, y, text, color in group['entries']:
+            weight = 'bold' if text in group['bold'] else 'normal'
+            body = _wrap(text, LAYOUT['end_label_max_width_pt'], size, weight)
+            probe = ax.text(0, 0, body, fontsize=size, fontweight=weight, linespacing=spacing)
+            height = probe.get_window_extent(renderer).height
+            probe.remove()
+            items.append((ax.transData.transform((x, y))[1], y, body, color, weight, height))
+        items.sort(key=lambda i: i[0])
         placed = []
-        for yd, *_ in items:
-            if placed and yd - placed[-1] < group['min_gap_pt'] * k:
-                yd = placed[-1] + group['min_gap_pt'] * k
-            placed.append(yd)
-        shift = np.mean(placed) - np.mean([i[0] for i in items]) if items else 0
-        for yd_new, (yd, x, y, text, color) in zip(placed, items):
-            ax.annotate(text, (x, y), xytext=(group['offset_pt'], (yd_new - shift - yd) / k),
-                        textcoords='offset points', va='center', ha='left', fontsize=TYPE['label_pt'],
-                        color=text_safe(color), fontweight='bold' if text in group['bold'] else 'normal',
-                        annotation_clip=False)
+        for yd, *_, height in items:
+            if placed:
+                below, below_height = placed[-1]
+                gap = max(group['min_gap_pt'] * k, (below_height + height) / 2 + 2 * k)
+                yd = max(yd, below + gap)
+            placed.append((yd, height))
+        shift = np.mean([p[0] for p in placed]) - np.mean([i[0] for i in items]) if items else 0
+        for (yd_new, _), (yd, y, body, color, weight, _) in zip(placed, items):
+            ax.annotate(body, (1, y), xycoords=('axes fraction', 'data'),
+                        xytext=(group['offset_pt'], (yd_new - shift - yd) / k), textcoords='offset points',
+                        va='center', ha='left', fontsize=size, color=text_safe(color), fontweight=weight,
+                        linespacing=spacing, annotation_clip=False)
     ax._paper_end_labels = []
 
 

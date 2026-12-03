@@ -107,6 +107,8 @@
     "panel_title_pad_pt": 6,
     "end_label_offset_pt": 6,
     "end_label_min_gap_pt": 11.5,
+    "end_label_max_width_pt": 90,
+    "end_label_policy": "End labels sit on the figure block, end_label_offset_pt clear of the plot's right edge, at their series' y; labels wider than end_label_max_width_pt (a fifth of the native chart width) wrap at word boundaries and are spaced by their measured height.",
     "width_policy": "Hard limit: no complete figure is wider than max_figure_width_in (6.75 in, the ICML/CVPR two-column text width), so figures are never scaled down when placed. Redesign the layout instead of widening it."
   },
   "rendering": {

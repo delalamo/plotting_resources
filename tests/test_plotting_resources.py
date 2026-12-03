@@ -104,6 +104,30 @@ class PlottingResourcesTests(unittest.TestCase):
         self.assertTrue(all(b - a >= min(heights) * .95 for a, b in zip(ys, ys[1:])))
         self.assertEqual(f.legends, [])
 
+    def test_end_labels_sit_beside_the_plot_and_wrap(self):
+        f, axes = plots.figure()
+        ax = axes[0, 0]
+        long_name = 'A deliberately long series name that must wrap'
+        plots.line(ax, [0, 1], [0, 1], long_name, index=0)
+        plots.line(ax, [0, 1], [0, .95], 'Short', index=1)
+        ax.set_xlim(-.2, 1.3)  # padded limits: the last point is inside the plot
+        plots.end_labels(ax)
+        bars = plots.figure()[1][0, 0]
+        plots.stacked_bars(bars, ['A', 'B'], {'First': [.4, .6], 'Second': [.6, .4]})
+        for fig, axis in [(f, ax), (bars.figure, bars)]:
+            plots.finish(fig)
+            fig.canvas.draw()
+            plot = axis.get_window_extent()
+            gap = plots.LAYOUT['end_label_offset_pt'] * fig.dpi / 72
+            for t in axis.texts:
+                box = t.get_window_extent()
+                self.assertAlmostEqual(box.x0, plot.x1 + gap, delta=.5)
+                self.assertLessEqual(box.width * 72 / fig.dpi, plots.LAYOUT['end_label_max_width_pt'] + .5)
+                self.assertLessEqual(box.x1, fig.bbox.x1)
+        self.assertIn('\n', _texts(ax)[next(k for k in _texts(ax) if k.startswith('A deliberately'))].get_text())
+        boxes = sorted((t.get_window_extent() for t in ax.texts), key=lambda b: b.y0)
+        self.assertLessEqual(boxes[0].y1, boxes[1].y0)
+
     def test_legend_sits_above_the_chart_by_default(self):
         f, axes = plots.figure()
         ax = axes[0, 0]

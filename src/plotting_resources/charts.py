@@ -92,7 +92,9 @@ def end_labels(ax, entries=None, *, bold=(), min_gap_pt=None, offset_pt=None):
 
     entries: iterable of (x, y, text, colour); by default every labelled line on
     the axes. Labels are placed when the figure is finished, after limits are
-    final, and are spaced vertically so they never overlap. Colours are darkened
+    final: on the figure block, ``offset_pt`` clear of the plot's right edge, at
+    their series' y, wrapped beyond ``end_label_max_width_pt`` and spaced
+    vertically by their measured height so they never overlap. Colours are darkened
     to text-safe variants; names in ``bold`` are set in bold.
     """
     if entries is None:
@@ -278,7 +280,7 @@ def stacked_bars(ax, categories, series, *, ordered=False, labels='end', values=
 
     ordered=True uses a light-to-dark cobalt ramp for ordered components (for
     example none -> complete); otherwise categorical colours. labels='end'
-    names components beside the last bar; labels='legend' uses the shared legend.
+    names components to the right of the plot, level with the last bar; labels='legend' uses the shared legend.
     values=True prints each segment of at least 8% of the axis range inside it.
     """
     x = np.arange(len(categories))
@@ -300,16 +302,17 @@ def stacked_bars(ax, categories, series, *, ordered=False, labels='end', values=
     if percent:
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     top = max(bottom.max(), ax.get_ylim()[1])
+    end = []
     for label, c, base, vals in segments:
         if labels == 'end':
-            ax.annotate(label, (x[-1] + STYLE['bar_width'] * .45, base[-1] + vals[-1] / 2), xytext=(6, 0),
-                        textcoords='offset points', va='center', fontsize=TYPE['label_pt'], color=STYLE['ink'],
-                        annotation_clip=False)
+            end.append((x[-1], base[-1] + vals[-1] / 2, label, STYLE['ink']))
         if values:
             for xi, b, v in zip(x, base, vals):
                 if v >= .08 * top:
                     ax.text(xi, b + v / 2, f'{v:.0%}' if percent else f'{v:g}', ha='center', va='center',
                             fontsize=TYPE['annotation_pt'], color=_text_on(c))
+    if end:
+        end_labels(ax, end)
     return bottom
 
 
